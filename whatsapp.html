@@ -5,11 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>CCProjetos - WhatsApp</title>
-<meta http-equiv="refresh" content="0; url=https://wa.me/5519997959587?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20quero%20saber%20sobre%20regulariza%C3%A7%C3%A3o.">
-<script>location.replace("https://wa.me/5519997959587?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20quero%20saber%20sobre%20regulariza%C3%A7%C3%A3o.");</script>
 </head>
 <body style="font-family:Arial,sans-serif;text-align:center;padding:40px 20px">
 <p>Abrindo o WhatsApp da CCProjetos...</p>
-<p><a href="https://wa.me/5519997959587?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20quero%20saber%20sobre%20regulariza%C3%A7%C3%A3o.">Toque aqui se o WhatsApp não abrir</a></p>
+<p><a id="abrir" href="#" style="display:inline-block;background:#25D366;color:#fff;padding:14px 22px;border-radius:8px;text-decoration:none;font-weight:bold">Abrir o WhatsApp</a></p>
+<script>
+var fone = "5519997959587";
+var texto = encodeURIComponent("Olá! Vim pelo Instagram e quero saber sobre regularização.");
+var app = "whatsapp://send?phone=" + fone + "&text=" + texto;
+var web = "https://api.whatsapp.com/send?phone=" + fone + "&text=" + texto;
+var celular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+document.getElementById("abrir").href = celular ? app : web;
+if (celular) {
+  location.href = app;
+  setTimeout(function () { location.href = web; }, 2500);
+} else {
+  location.replace(web);
+}
+</script>
 </body>
 </html>
