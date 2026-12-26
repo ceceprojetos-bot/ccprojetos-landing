@@ -765,6 +765,13 @@
       status.classList.toggle("is-error", Boolean(isError));
     }
 
+    // Mesma regra do servidor, que recusa o contato sem DDD ou com número incompleto.
+    function telefoneValido(valor) {
+        let digitos = String(valor || '').replace(/\D/g, '');
+        if ((digitos.length === 12 || digitos.length === 13) && digitos.startsWith('55')) digitos = digitos.slice(2);
+        return /^[1-9]\d(9\d{8}|\d{8})$/.test(digitos);
+    }
+
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
       setStatus("");
@@ -776,6 +783,12 @@
 
       const data = new FormData(form);
       if (data.get("website")) return;
+
+      if (!telefoneValido(data.get("telefone"))) {
+        setStatus("Confira o WhatsApp: informe o DDD e o número completo, por exemplo (19) 99999-9999.", true);
+        document.getElementById("lead-phone").focus();
+        return;
+      }
 
       const leadId = makeLeadId();
       const payload = Object.assign(Object.fromEntries(data.entries()), getAttribution(), {
