@@ -809,9 +809,26 @@
         return;
       }
 
+      registrarContato({ channel: "LP", name: payload.nome, phone: payload.telefone, city: payload.cidade, service: payload.servico, message: payload.mensagem });
       openWhatsApp(payload);
       setStatus("Abrimos o WhatsApp com seus dados preenchidos. Envie a mensagem para concluir o contato.");
     });
+
+    // Guarda o contato antes de abrir o WhatsApp, para não perder quem desiste
+    // de enviar a mensagem. Se falhar, o WhatsApp abre do mesmo jeito.
+    function registrarContato(contato) {
+        try {
+            fetch('https://teste.ccprojetos.com.br/api/publico/interesse', {
+                method: 'POST',
+                mode: 'no-cors',
+                keepalive: true,
+                headers: { 'Content-Type': 'text/plain' },
+                body: JSON.stringify(Object.assign({ form: 'contato', consent: true, page: window.location.href }, contato))
+            }).catch(function () {});
+        } catch (err) {
+            // Navegador antigo: segue só com o WhatsApp.
+        }
+    }
 
     function openWhatsApp(payload) {
       const message = [
